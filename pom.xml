@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.mdahsan101</groupId>
 	<artifactId>QuizServiceRegistry</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>QuizServiceRegistry</name>
 	<description>Cetral registery for all clients to interact and load balancing</description>
 	<url/>
