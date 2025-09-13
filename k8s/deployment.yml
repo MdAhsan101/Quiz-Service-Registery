@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-service-registry-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: quiz-service-registry
+  template:
+    metadata:
+      labels:
+        app: quiz-service-registry
+    spec:
+      containers:
+        - name: quiz-service-registry
+          image: quiz-service-registry-img:v1
+          ports:
+            - containerPort: 8761
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"  # Limits for simulation
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          env:
+            - name: ENVIRONMENT
+              value: "dev"
+            - name: REGISTERYSERVERPORT
+              value: '8761'
+            - name: CONFIG_SERVER_IP
+              value: config-server-service
+            - name: CONFIG_SERVER_PORT
+              value: '8888'
